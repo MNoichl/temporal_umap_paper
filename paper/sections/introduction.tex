@@ -1,0 +1,30 @@
+\section{Introduction}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{showcase/wikiart_showcase.pdf}
+  \caption{Visualization of the WikiArt dataset showing the evolution of largely Western painting from the 1400s to the 2000s. One can clearly see strands of styles and motifs and the evolution and alternation of styles over time. A comparison with other methods is shown in Figure~\ref{fig:comparison-wikiart} of the appendix.}
+  \label{fig:wikiart-showcase}
+\end{figure*}
+
+
+Two-dimensional maps of high-dimensional data, such as those produced by t-SNE~\cite{vandermaaten2008tsne} and UMAP~\cite{umap_arxiv} (see~\cite{debodt2025lowdimensional} for a review), are a common way to explore large datasets in many fields, including the computational humanities~\cite{wevers2020visual,noichl2021modeling,noichl2023templates}, computational social science~\cite{waller2021social,gonzalezmarquez2024landscape}, computer science~\cite{rauber2017hidden}, single-cell genomics~\cite{becht2019umap,kobak2019art}, human genomics~\cite{diazpapkovich2019umap}, chemistry~\cite{probst2020tmap}, and physics~\cite{traven2017galah,anders2018tsne}.
+Much of this data is imbued with some notion of time: artistic styles change through history, cells pass through developmental stages, and artificial neural networks change as they undergo training.
+Often, the questions scientists ask of such data concern the temporal evolution of its structure far more than its static composition at one point in time.
+
+A simple and common way of approaching this problem is to add a further axis of variation to the map, either by coloring the points according to their time, or by computing a two-dimensional map and displaying it in three dimensions, with the additional axis indicating time~\cite{dadu2023aligned}.
+But both approaches are unsatisfactory: coloring (see Figure~\ref{fig:comparison-time} in the appendix for examples) and three-dimensional plotting~\cite{coimbra2016explaining} alike hide much important structure through overplotting, especially when confined to non-interactive media such as journal articles.
+Coloring by time moreover uses up the color channel, so that classes or clusters can no longer be shown in the same picture.
+
+We thus formulate the following demands for a technique of time-sensitive dimensionality reduction for visualization: (1) both the global and the local structure of the original dataset ought to be recovered with a faithfulness that is not markedly lower than that of the original technique, and (2) the temporal ordering of the dataset ought to be readily apparent.
+
+We solve this problem by introducing an additional temporal loss into the layout optimization of the UMAP algorithm.
+UMAP works by first efficiently building a nearest-neighbor graph of the high-dimensional data and then laying out a reweighted version of that graph in the low-dimensional target space.
+We change this layout process in two ways.
+We initialize it with the time rank of each point on one axis and a one-dimensional spectral layout on the other, and we add to its loss a force that pulls each point along the time axis toward its appropriate time range.
+This pull is soft and competes with the pull of the similarity structure of the dataset.
+We therefore introduce a new parameter, the temporal weight $\lambda$, which regulates the strength of the pull: $\lambda = 0$ leaves UMAP's own optimization untouched, so that the result differs from an ordinary UMAP embedding only through the starting layout, while large values of $\lambda$ hold each data point ever more strictly to its time slot.
+For the purposes of this paper, we set $\lambda = 0.2$ unless stated otherwise, which achieves a good trade-off between recovering the structure of the dataset and its temporal ordering.
+Apart from these modifications, the UMAP algorithm remains fully unchanged: all its usual options, such as the metric, the minimum distance, and the number of nearest neighbors in the neighbor graph, remain available, and only a minor cost, a median of \RuntimeCostMedian\% in our experiments, is added to its runtime.
+
+We investigate the proposed algorithm on a wide range of datasets from a variety of disciplines and find that it meets both of our demands, (1) and (2), albeit by introducing a trade-off between them, making it a good option for the visualization of time-varying high-dimensional data.

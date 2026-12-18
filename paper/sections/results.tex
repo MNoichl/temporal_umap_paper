@@ -1,0 +1,38 @@
+\section{Results}
+\label{sec:results}
+
+We visualize the functionality of the method in Figure~\ref{fig:wikiart-showcase}, showing six centuries of painting in the WikiArt corpus.
+We can easily see that the method orders art movements that follow one another, like Renaissance, Baroque, and Neoclassicism, largely correctly, with transitional periods, while we also see that stylistic groups are pulled together, with the emergence of contemporary, largely abstract painting at the far right of the graphic.
+Of course, the structure of this graphic depends as much on the underlying embedding model as on our layout procedure.
+
+Comparisons of the results of UMAP, 1D UMAP + time, 1D Aligned UMAP + time, IRIS, and our method on four example datasets are shown in Figure~\ref{fig:method-comparison}.
+Each of our four example datasets (the Alzheimer's literature, \emph{C. elegans} embryogenesis, MNIST classifier training, and mouse prenatal development) is laid out according to these methods and presented side by side.
+We see that our method is able to capture the structure found by the original UMAP well, but presents it in a way that makes its temporal evolution, for example the increasing separation between classes in MNIST classifier training or the shift in topics in the Alzheimer's literature, easily recognizable.
+We also note that IRIS has a certain tendency to split clusters across time into different sections of the plot, for example the CNS neurons in Figure~\ref{fig:method-comparison}d (mouse prenatal development), from which our proposed method does not suffer.
+A version colored by time is attached as Figure~\ref{fig:comparison-time} in the appendix.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{summary/summary.pdf}
+  \caption{Pareto frontier of the time accuracy versus measures of embedding quality. We show that our method lies at the frontier of the mean scores on all measures.}
+  \label{fig:tradeoff-summary}
+\end{figure*}
+
+The main results of the comparisons are reported in Table~\ref{tab:main-comparison}.
+We find that on time $R^2$, our method slightly underperforms the 1D UMAP + time versions and IRIS, which get the correct arrangement basically by construction.
+But at 0.71 it is quite close to their 0.80 to 0.81, sitting much above any of the out-of-the-box methods without the time component, which are led by t-SNE (openTSNE) at 0.24.
+On the measures of embedding quality (recall, trustworthiness, class accuracy), it leads or ties all methods with an explicit time component, strongly so on recall, and is often, for example on trustworthiness, global structure recovery ($\rho$), and class accuracy, quite close to the leading non-temporal methods.
+The full results are shown in Table~\ref{tab:all-scores} in the appendix.
+
+All in all, this goes to show that our proposed method finds a good trade-off between capturing the temporal ordering of our datasets, making time much more visible than out-of-the-box methods, while still retaining a lot of the performance of out-of-the-box UMAP.
+We visualize the frontier of this trade-off of time $R^2$ against local and global measures of recaptured structure in Figure~\ref{fig:tradeoff-summary} and find that, on average over the datasets, our method lies on the Pareto frontier of this trade-off for each of the measures shown.
+
+This \emph{is} a trade-off, and we do sacrifice some temporal exactness to allow for the flexibility of capturing the high-dimensional structure.
+Not all data points end up exactly at their correct points in time, and sometimes preserving the clustering structure sacrifices accuracy in temporal placement.
+For example, Hokusai's 1831 \emph{The Great Wave} is pulled about fifty years earlier on the graphic than it ought to be.
+This can be combated by changing the $\lambda$ parameter and enforcing a stronger loss for exact temporal placement.
+A sweep demonstrating the influence of that parameter is shown in Figure~\ref{fig:lambda-sweep} in the appendix.
+
+We find that our proposed alterations add only a small cost to the overall runtime of the algorithm when compared to stock UMAP with its new parallel layout pipeline and that pipeline's default initialization, as the time term adds one inexpensive operation per observation to each epoch of the layout, and the only other extra work is the spectral coordinate computed for the starting layout.
+This corresponds to a runtime increase of 5 to 17\% on six of our seven datasets and of 66\% on MNIST classifier training, where the spectral coordinate is slow to compute.
+We compare the runtimes on all of our datasets in Figure~\ref{fig:timing} in the appendix.

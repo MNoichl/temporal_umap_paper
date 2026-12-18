@@ -1,0 +1,16 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+The main limitation of the proposed method is the trade-off between temporal placement and correct representation of high-dimensional structure, where we sacrifice a little bit of temporal accuracy for large gains in structural representation.
+While we think the method usually yields the correct picture of a dataset, it is not possible to date individual data points exactly from their placement.
+We strongly advise using the method together with other graphic features, for example adaptive guides as in this work, that make clear where different data points belong.
+As the proposed method is based on time ranks, time cannot be directly read off the plot without additional annotations.
+
+We should further note that, similarly to the debates on the reliability of UMAP and t-SNE embeddings~\cite{chari2023specious,lause2024elephant}, a lot of the formal comparisons are very much dependent on the fit of method and evaluation metric.
+The time $R^2$ term, for example, is well equipped to handle the temporal arrangement of IRIS around a circle, but much less well equipped to handle the ranked order of our proposed method.
+On the other hand, the global $\rho$ measure we use is much more fit for the Euclidean representations of our method and regular UMAP as compared to the radial arrangement of IRIS.
+We thus think that while all these measures can be an indication of the performance of either of these methods, they should not be the only guide to method choice. The particular setting and the details of the target application are crucial for choosing the correct method.
+
+Finally, the method is in no way constrained to actual time and can be applied to any ordinal variable.
+To demonstrate this, in Figure~\ref{fig:reddit-partisan} in the appendix, we show a visualization of the political spectrum of Reddit using data from Waller and Anderson~\cite{waller2021social,waller_social_data}, using partisan scores that they derive from embeddings of Reddit communities as an alternative axis for layout.
+We think a lot of new and interesting visualizations are possible based on the introduction of custom losses alongside dimensionality reduction methods.

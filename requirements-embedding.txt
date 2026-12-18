@@ -1,0 +1,9 @@
+# Environment of the embedding steps (pipeline.datasets.adrd_embed, pipeline.datasets.wikiart).
+torch==2.8.0
+transformers==5.19.0
+huggingface-hub==1.33.0
+numpy
+scikit-learn
+pillow
+pyarrow
+# pipeline.datasets.mnist_training needs Keras with TensorFlow instead: pip install tensorflow keras

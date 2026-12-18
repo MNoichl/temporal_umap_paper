@@ -1,0 +1,15 @@
+\section{Related Work}
+
+A first, naive way of solving this problem is to embed the data into a single dimension with a technique such as UMAP and to plot that dimension against the time axis.
+But, as we will show, this approach struggles to recover both the local and the global structure of the dataset.
+Temporal multidimensional scaling~\cite{jackle2016temporal} follows a similar principle: it slides a window with overlap along time-ordered data and computes a one-dimensional MDS separately for each window.
+Most other methods that approach this problem are focused on settings in which data points reoccur across time.
+Aligned UMAP~\cite{umap_repo,aligned_umap_docs} (see~\cite{dadu2023aligned} for an application), for example, has to divide the time axis into chunks, between which data points have to be related over time.
+One way of achieving this for individual data points is by allowing the chunks to overlap.
+Poli\v{c}ar and Zupan~\cite{policar2025temporal} extend t-SNE with two temporal loss terms to improve how well data points temporally align.
+While this can aid in disentangling temporal structure in embeddings, it does not provide the layouts with an easily readable time axis and depends on sequences of linked observations.
+EvolvED~\cite{prasad2026evolved} shows how the outputs of diffusion models evolve during the generation process by adding a loss to t-SNE that pulls data points toward their time steps along a radial or rectilinear axis, and an alignment loss to keep them consistent over time steps.
+Finally, a recently proposed technique is IRIS~\cite{iris2026}, which gives each point a radius determined by its time and arranges the points by similarity around the circle, and thus projects the dataset onto a circular display.
+This has the advantage of exact time ordering, and for some datasets a circular arrangement might be more appropriate than a linear one, while for many others the reverse is true.
+We view IRIS as a reasonable alternative to our proposed method in some use cases.
+We note, though, that the circular presentation is spatially much less efficient for many datasets, and that its overall performance on the recovery of both nearest neighbors and global structure is worse than that of our proposed method.

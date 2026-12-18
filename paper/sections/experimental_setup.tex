@@ -1,0 +1,144 @@
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{comparison/main.pdf}
+  \caption{Comparison of plain UMAP with several approaches to dimensionality reduction with a temporal component. Methods are shown in the columns and datasets in the rows; colors are taken from the respective annotations of the source datasets. We note how our proposed method recovers the cluster similarity structures of the original UMAP well while showing the dataset's temporal evolution. In the 1D UMAP + time and 1D Aligned UMAP + time panels, observations that share a time stamp are spread at random over their time stamp's share of the time axis, for display only.}
+  \label{fig:method-comparison}
+\end{figure*}
+
+\subsection{Datasets}
+
+To demonstrate and investigate the properties of this alteration to the UMAP
+algorithm, we test it on a diverse set of datasets from different domains.
+
+
+\emph{Alzheimer's literature.}
+17,518 articles on neuroimaging in Alzheimer's disease and related dementias,
+published between 1975 and 2025, each represented by a text embedding of its
+title and abstract. Time is the publication date. This dataset is one of those
+used in the evaluation of IRIS~\cite{iris2026}.
+
+\emph{C. elegans embryogenesis.}
+Single-cell gene expression of 86,024 cells from developing \emph{C. elegans}
+embryos~\cite{packer2019}, reduced to 50 principal components. Time is the
+estimated age of the embryo a cell was taken from.
+
+\emph{MNIST classifier training.}
+Following~\cite{quinn2019inpca}, we train a small convolutional network on
+MNIST and record the class probabilities it predicts for the 10,000 test
+images at 12 checkpoints, which gives 120,000 ten-dimensional observations.
+Time is the training step of the checkpoint.
+
+\emph{Mouse prenatal development.}
+Single-nucleus gene expression profiles of 28,604 nuclei from mouse
+embryos~\cite{qiu2024mouse}, in the subset released by the authors of
+IRIS~\cite{iris_mouse_data} and reduced to 300 principal components. Time is
+the developmental stage of the embryo, one of 43 between day 8 and birth. This
+dataset is also used in the evaluation of IRIS~\cite{iris2026}.
+
+\emph{arXiv} (comparison shown in the appendix, Figure~\ref{fig:comparison-arxiv}).
+281,816 arXiv papers from 1993 to 2024, each represented by a published text
+embedding of its title and abstract~\cite{arxiv_ml_dataset}. Time is the date
+on which the paper was created.
+
+\emph{WikiArt} (comparison shown in the appendix, Figure~\ref{fig:comparison-wikiart}).
+76,536 paintings dated 1400 or later from the WikiArt
+collection~\cite{wikiart_dataset}, each represented by image features
+of SigLIP~2~\cite{tschannen2025siglip2} reduced to 100 principal components. Time
+is the year of the painting.
+
+\emph{Go openings} (comparison shown in the appendix, Figure~\ref{fig:comparison-go}).
+The first 50 moves of 118,193 professional Go games played between 1600 and
+2024~\cite{beheim2025go}, each represented by its edit distances to 256
+landmark games. Time is the year in which the game was played.
+
+\begin{table*}[t]
+  \centering\small\setlength{\tabcolsep}{4pt}
+  \input{../results/tables/mean.tex}
+  \caption{Comparison of various dimensionality reduction methods without a temporal component (above the dotted line) and approaches to dimensionality reduction with a temporal component (below the dotted line). We note that our method strongly outperforms all dimensionality reduction methods without a time component on time $R^2$, while performing much closer to them on some measures of embedding quality than the other methods with time components. Time $R^2$ is the mean over the seven datasets; the other columns are means of each method's score relative to UMAP's on the same dataset. Bold marks the best value within each block.}
+  \label{tab:main-comparison}
+\end{table*}
+
+\subsection{Compared Methods}
+
+To evaluate our contribution, we embed these datasets using the following
+methods.
+
+
+\emph{UMAP.}
+Ordinary two-dimensional UMAP in version 0.6.0 of its reference
+implementation, with 20 nearest neighbors, a minimum distance of 0.1,
+Euclidean distances and 500 epochs. All other settings are the defaults of
+the library, which means its classic layout pipeline with a spectral
+initialization, whereas our method builds on the library's new layout
+pipeline.
+
+\emph{1D UMAP + time.}
+A one-dimensional UMAP embedding with the same settings, plotted on the
+$y$-axis against the time rank of each observation on the $x$-axis.
+In the figures, observations that share a time stamp are spread at random
+over the share of the axis that their time stamp holds; the scores are
+computed without this spreading. The same holds for 1D Aligned UMAP + time.
+
+\emph{1D Aligned UMAP + time.}
+Following the library's documentation, each dataset is cut, in time order,
+into ten overlapping windows with equal numbers of observations, each sharing
+62.5\% of its observations with the next, which Aligned
+UMAP~\cite{aligned_umap_docs,dadu2023aligned} embeds jointly in one
+dimension, linking consecutive windows through the observations they share.
+An observation that lies in several windows takes its position from the one
+in which it is most central, and the result is again plotted against the
+time rank. We use the same number of neighbors and minimum distance as above
+and the library's defaults otherwise (200 epochs and an alignment
+regularization of 0.01). For the MNIST dataset, the windows are the 12
+checkpoints and the links join observations of the same image.
+
+\emph{IRIS.}
+The authors' implementation~\cite{iris2026} in version 1.0 with its default
+settings: 32 nearest neighbors and one million optimization steps per 100
+observations. Time is mapped to the radius as in the paper, with the exponent
+of the mapping chosen automatically by the implementation. Following the authors' recommendations
+for datasets with few distinct time stamps, we switch on the
+authors' option that spreads each time stamp over the interval up to the
+next when embedding the MNIST and mouse datasets.
+
+\emph{openTSNE and PHATE.}
+Two further methods without a time axis, openTSNE~\cite{policar2024opentsne} in
+version 1.0.4 and PHATE~\cite{moon2019phate} in version 2.0.0, both with the
+defaults of their libraries.
+
+\subsection{Evaluation Metrics}
+\label{sec:evaluation-metrics}
+
+We evaluate all methods on how well they capture the actual time structure of
+the dataset, the global geometry of the high-dimensional dataset, and how
+well they reconstruct its local structure.
+Time structure is captured through \emph{time $R^2$}, the cross-validated
+$R^2$ of a support vector regression with a quadratic kernel that predicts
+the time of an observation from its position in the layout, as in the
+evaluation of IRIS~\cite{iris2026}.
+Global geometry is captured through the \emph{Spearman $\rho$} between
+feature distances in high-dimensional space and layout distances on 200,000
+randomly selected pairs of points.
+Local structure is captured through the \emph{recall} of $k = 15$ nearest
+neighbors, that is, how many of the neighbors in high-dimensional space are
+neighbors in the two-dimensional layout. We also evaluate a \emph{temporal}
+version of this, in which feature neighbors are the nearest neighbors in
+high-dimensional space restricted to time points within 0.1 in rank.
+In addition, we report \emph{trustworthiness}~\cite{venna2001} at $k = 15$,
+which penalizes neighbors in the layout that are not neighbors in
+high-dimensional space, the more so the farther apart they are there.
+Finally, we report \emph{class accuracy}, which is, if the dataset comes with
+an associated label, how well that label is recaptured from the layout: the
+cross-validated accuracy of a classifier that assigns each observation the
+most common label among its $k = 15$ nearest neighbors in the layout. Like
+\emph{time $R^2$}, it is adapted from the evaluation of IRIS~\cite{iris2026}.
+
+\subsection{Implementation}
+
+All methods were run with a random seed of 42, except IRIS, which does not
+expose a random seed. Experiments were run on a MacBook Pro (Apple M3 Max,
+16 cores, 128~GB), with Python 3.12 (IRIS: Python 3.11) and Numba 0.68 with 16 threads. To
+evaluate the runtime, we take the median of three runs.

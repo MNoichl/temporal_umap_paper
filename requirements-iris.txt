@@ -1,0 +1,5 @@
+# Environment of the IRIS baseline (Python 3.11), for pipeline.fit_iris only.
+iris-learn==1.0
+numpy
+scipy
+scikit-learn

@@ -1,0 +1,25 @@
+# Main environment (Python 3.12): fits, evaluation, tables, figures and the dataset builders without a neural network.
+temporal-umap @ git+https://github.com/MNoichl/temporal_umap
+umap-learn==0.6.0
+pynndescent==0.8.0
+numba==0.68.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+openTSNE==1.0.4
+phate==2.0.0
+opinionated==0.0.3.0
+pandas==3.1.2
+pyarrow==26.0.1
+h5py==3.16.0
+rapidfuzz==3.14.3
+pillow==13.0.0
+pikepdf==10.18.4
+colorspacious==1.1.2
+Pyqtree==1.0.0
+pytest
+# The Reddit figure places its labels with pylabeladjust and takes its colours from datamapplot. Install these
+# two without their dependencies (pylabeladjust would otherwise downgrade pandas; datamapplot pulls in much more
+# than the one palette module that is used):
+#     pip install --no-deps pylabeladjust==0.1.13 datamapplot==0.7.3

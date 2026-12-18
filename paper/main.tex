@@ -1,0 +1,81 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,left=0.7in,right=0.7in,top=0.9in,bottom=1in,columnsep=0.3in]{geometry}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+
+\graphicspath{{../results/figures/}}
+\newcommand{\metricranking}{Within each dataset and metric, \textbf{bold}
+denotes the best result and \textbf{\textit{bold italic}} the runner-up;
+ties at the displayed precision share emphasis.}
+
+\renewcommand{\dbltopfraction}{.92}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\dblfloatpagefraction}{.95}
+\renewcommand{\floatpagefraction}{.95}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@fpsep}{18pt}
+\setlength{\@dblfpsep}{18pt}
+\makeatother
+
+\title{\Large\bfseries Visualizing the Evolution of High-Dimensional Data with Temporal UMAP\vspace{-2pt}}
+\author{\large Maximilian Noichl\,\orcidlink{0000-0003-4518-0837}\\[3pt]
+  \normalsize Department of Philosophy and Religious Studies, Utrecht University\\[2pt]
+  \normalsize\href{mailto:m.a.noichl@uu.nl}{\texttt{m.a.noichl@uu.nl}}}
+\date{}
+
+\newcommand{\blockdots}[1]{\noalign{\vskip-.4\normalbaselineskip}\multicolumn{#1}{@{}l@{}}{\color{black!70}\leaders\hbox to 2.6pt{\hss\rule[.5ex]{.8pt}{.8pt}\hss}\hfill\kern0pt}\\\noalign{\vskip-.4\normalbaselineskip}}
+
+\input{../results/tables/timing_numbers.tex}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\section*{AI Usage Statement}
+\input{sections/ai_usage}
+
+{\small
+\makeatletter\let\latex@thebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\latex@thebibliography{#1}\setlength{\itemsep}{1pt plus 1pt}\setlength{\parsep}{0pt}}\makeatother
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\raggedbottom
+\onecolumn
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

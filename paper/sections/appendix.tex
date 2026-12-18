@@ -1,0 +1,71 @@
+\section{Additional Figures and Tables}
+\label{sec:additional-figures}
+
+\begin{center}
+  \includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{starts/final_maps.pdf}
+  \captionof{figure}{Comparison of final maps built on a spectral, a recursive, and a PCA start. The proposed implementation recommends the usage of a spectral layout due to its perceived qualitative superiority, but other initializations are available and will yield good results as well.}
+  \label{fig:start-final-maps}
+\end{center}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=.88\textheight,keepaspectratio]{starts/starting_layouts.pdf}
+  \caption{Initialization layouts for a spectral, recursive, and PCA start. The proposed implementation recommends the usage of a spectral layout due to its perceived qualitative superiority, but other initializations are available and will yield good results as well.}
+  \label{fig:start-layouts}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{comparison/main_time.pdf}
+  \caption{Comparisons reported in Figure~\ref{fig:method-comparison}, colored by the time variable. Tied time stamps are spread out for display, as in Figure~\ref{fig:method-comparison}.}
+  \label{fig:comparison-time}
+\end{figure*}
+
+\begin{table*}[p]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{.92}
+  \input{../results/tables/all.tex}
+  \caption{Exact values of all compared methods under all measures for all datasets under consideration. Averages, relative to UMAP for all measures but time $R^2$, are reported in Table~\ref{tab:main-comparison}.}
+  \label{tab:all-scores}
+\end{table*}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=.85\textheight,keepaspectratio]{sweep/sweep.pdf}
+  \caption{Visualization of the influence of the $\lambda$ and the $k$-nearest neighbors hyperparameters on the method. We note that a lower $\lambda$ achieves worse temporal alignment, while a very high $\lambda$ tends to stretch out the embedding and mush clusters together. A lower $k$-nearest neighbors value leads to more distinct small-scale clusters, while a higher value leads to better global organization, as can be seen in the higher correlation of high-dimensional and low-dimensional distances $\rho$.}
+  \label{fig:lambda-sweep}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{timing/timing.pdf}
+  \caption{a) Comparison of the runtimes in seconds for our variation of UMAP and for current stock UMAP with default settings, with a parallel optimizer, and with a parallel optimizer and a spectral start. Small samples are measured by subsampling WikiArt; these data points are joined by lines. b) Time spent on different parts of the algorithm. We note that most of the runtime difference comes from unlucky spectral embeddings in specific datasets and that the additional loss changes the layout optimization time only marginally.}
+  \label{fig:timing}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{comparison/arxiv.pdf}
+  \caption{Comparison of the arXiv dataset across several methods under consideration. Tied time stamps are spread out for display, as in Figure~\ref{fig:method-comparison}.}
+  \label{fig:comparison-arxiv}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{comparison/wikiart.pdf}
+  \caption{Comparison of the WikiArt dataset across several methods under consideration. Tied time stamps are spread out for display, as in Figure~\ref{fig:method-comparison}.}
+  \label{fig:comparison-wikiart}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{comparison/go_history.pdf}
+  \caption{Comparison of the Go openings dataset across several methods under consideration. Tied time stamps are spread out for display, as in Figure~\ref{fig:method-comparison}.}
+  \label{fig:comparison-go}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{reddit/reddit_partisan.pdf}
+  \caption{Visualization of embeddings of subreddits drawn from~\cite{waller2021social}, using partisan scores instead of time as the additional axis. We can see how some subreddits, for example various clusters of gaming subreddits, are pushed further to the right, while others are pushed much further to the left.}
+  \label{fig:reddit-partisan}
+\end{figure*}

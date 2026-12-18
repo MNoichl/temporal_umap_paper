@@ -1,0 +1,10 @@
+# Downloaded and prepared data, fits and scores are rebuilt by the pipeline and are not under version control.
+/data/
+/runs/
+__pycache__/
+.pytest_cache/
+.venv*/
+/paper/build/
+.DS_Store
+/.cache/
+*.egg-info/
