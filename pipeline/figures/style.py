@@ -26,6 +26,7 @@ PALETTE = np.array(plt.get_cmap("tab10").colors)
 # sharp when enlarged several times: PDF_DPI for figures with many small panels, PDF_DPI_LARGE for figures whose
 # panels are a quarter of the text width or wider.
 PDF_DPI, PDF_DPI_LARGE = 1200, 800
+SMALL_IMAGE = 1_000_000  # pixels; smaller images (the typeset formula of the schematic) are no point clouds and keep their transparency
 JPEG_QUALITY = 80  # of those images; point clouds are large at any setting, and this keeps a figure at a few megabytes
 
 
@@ -62,6 +63,8 @@ def save_pdf(fig, path, dpi=PDF_DPI):
             if not (isinstance(item, pikepdf.Stream) and item.get("/Subtype") == "/Image" and item.get("/ColorSpace") == "/DeviceRGB" and "/SMask" in item):
                 continue
             shape = int(item.Height), int(item.Width)
+            if shape[0] * shape[1] < SMALL_IMAGE:
+                continue
             colour = np.frombuffer(item.read_bytes(), np.uint8).reshape(*shape, 3).astype(np.float32)
             opacity = np.frombuffer(item.SMask.read_bytes(), np.uint8).reshape(*shape, 1).astype(np.float32) / 255
             merged = io.BytesIO()

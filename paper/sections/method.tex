@@ -4,7 +4,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{schematic/schematic.pdf}
-  \caption{A schematic description of the proposed workflow on a simulated dataset of branching random walks (a, first two principal components shown) inspired by~\cite{moon2019phate}. The dataset is a Gaussian random walk in 60 dimensions that runs over one shared time interval and splits into two independent walks at three fixed times, giving four final branches. Each observation is the position of a randomly chosen branch at a random time, plus independent Gaussian noise on every feature; 1,500 observations are shown. Stock UMAP lays out the dataset without regard to time (b); we add a loss term that pulls data points toward their rank time slot (c), resulting in a layout in which one of the axes can be read as time (d).}
+  \caption{A schematic description of the proposed workflow on a simulated dataset of branching random walks (a, first two principal components shown) inspired by~\cite{moon2019phate}. The dataset is a Gaussian random walk in 60 dimensions that runs over one shared time interval; every branch splits into two independent walks, four times over and at times that differ slightly from branch to branch, giving sixteen final branches. Each observation is the position of a randomly chosen branch at a random time, plus independent Gaussian noise on every feature; 80,000 observations are shown. Stock UMAP lays out the dataset without regard to time (b); we add a loss term that pulls data points toward their rank time slot (c), resulting in a layout in which one of the axes can be read as time (d).}
   \label{fig:method}
 \end{figure*}
 
@@ -15,46 +15,62 @@ each $X_i$ yields the set $X_{i_1}, \dots, X_{i_k}$ of its $k$ nearest
 neighbors under a metric $d$. It further needs one time stamp $t_i$
 associated with each observation. The method yields one map position
 $z_i = (x_i, y_i)$ for each observation. In the following, we assume $x$ to be the
-time axis. The time stamps need to be at least
-ordinal, and ties are allowed. Graph construction and layout optimization
-follow UMAP~\cite{umap_arxiv}, in version 0.6.0 of its reference
-implementation~\cite{umap_repo} with its new layout pipeline
-(\texttt{compatibility\_layout=False}), exactly. The only differences are
-the starting layout and, schematically, the addition of an extra term to UMAP's loss,
+time axis.
+The time stamps must be at least
+ordinal and can be the same for several observations. They are converted to
+ranks because, in our experience, most data with a time component exhibit a
+pronounced imbalance in sampling density. It is therefore beneficial to
+spread out densely sampled periods and compress sparsely sampled ones. Each
+unique time stamp occupies a time slot, an interval on the $x$ axis, shared
+by all observations of the same rank. The time slots are set
+using the midrank $r_i \in (0, 1)$ of $t_i$ among all time stamps, which is then placed on the horizontal axis according to
+$c(r) = s\,(r - \bar{r}) / \sigma_r$, where $\bar{r}$ and $\sigma_r$ are the
+mean and standard deviation of the ranks, with $s = 5$. This sets the time
+axis to a scale similar to that of the $y$ axis, which is scaled to the
+range $[0, 10]$ in the spectral initialization.
+
+Our main change to
+regular UMAP is the addition of a loss term that pulls data points toward
+their time slots, while graph construction and layout optimization follow
+UMAP~\cite{umap_arxiv}\footnote{In version 0.6.0 of its reference
+implementation~\cite{umap_repo}, with its new layout pipeline
+(\texttt{compatibility\_layout=False}). This holds for datasets of more
+than 1,024 and at most 200,000 observations; outside this range, the library
+uses slightly different sampling routines than our implementation.} exactly.
+Let $d_i$ denote the horizontal distance from $x_i$ to its time slot, with
+$d_i = 0$ if $x_i$ lies within its slot. Schematically, our loss is
 \begin{equation}
-  L = L_{\mathrm{UMAP}} + \lambda \sum_{i=1}^{N} n_i\, T_i(x_i),
+  L = L_{\mathrm{UMAP}} + \lambda (m + 1) \sum_{i=1}^{N} n_i \left( \frac{d_i}{s} \right)^{2}.
   \label{eq:loss}
 \end{equation}
-where $T_i$ measures how far $x_i$ lies outside the time slot of
-observation $i$ and $\lambda$ weights this against UMAP's own loss. The
-weight $n_i = \sum_j w_{ij} / \max_{j,l} w_{jl}$ is the weighted degree of
-observation $i$ in UMAP's fuzzy graph with edge weights $w_{ij}$, relative
-to the largest edge weight. It is the number of edges of $i$ that UMAP's
-optimizer is expected to sample in one epoch. Observations with more or
-stronger edges tend to receive larger updates from UMAP, so the
-weight lets their pull toward the time slot grow accordingly. To define
-the slots, let $r_i \in (0, 1)$ be the midrank of $t_i$ among all time
-stamps, with ties sharing a rank, and let
-$c(r) = s\,(r - \bar{r}) / \sigma_r$ place a rank on the horizontal axis,
-where $\bar{r}$ and $\sigma_r$ are the mean and standard deviation of the
-ranks and $s = 5$ fixes the horizontal scale of the map. Using ranks rather
-than elapsed time gives every observation the same share of the horizontal
-axis, so that densely sampled periods are spread out and sparse ones are
-compressed. Each distinct time
-stamp owns the interval $[\ell_i, u_i]$ that reaches from $c$ of the midpoint
-between $r_i$ and the next lower distinct rank to $c$ of the midpoint between
-$r_i$ and the next higher one (with 0 and 1 at the two ends), and
-\begin{equation}
-  T_i(x_i) = \left( \frac{\max(\ell_i - x_i, 0) + \max(x_i - u_i, 0)}{s} \right)^{2},
-  \label{eq:time-loss}
-\end{equation}
-which is zero inside the slot and grows with the square of the distance to
-it outside. We square the distance so that the pull vanishes smoothly at the
-edge of the slot: small excursions cost little, while points far from their
-slot are pulled back strongly.
-In all experiments, unless stated otherwise, we construct UMAP's fuzzy graph
-based on the features using $k = 20$ nearest neighbors.
+Here, $\lambda$ denotes the weighting factor of the new loss, which we set as
+a hyperparameter. At $\lambda = 0$, we reproduce the original UMAP layout
+process from the same starting layout.
+The constant $m$ is UMAP's negative sample rate, which defaults to 5, and
+$n_i$ is the expected number of edges that UMAP samples for observation $i$
+in one epoch. The latter adapts the temporal loss so that weakly connected
+observations are not affected by the temporal pull more than highly
+connected ones.
+This loss means that each point is pulled horizontally toward its time slot
+with a strength of $2 \lambda (m + 1)\, n_i\, d_i / s^2$. Thus, points can arrange
+themselves freely according to their high-dimensional structure once they
+lie within their time slots. As they move away from their slots, they are
+pulled back toward them with a force proportional to their distance from
+their respective slots.
 
+UMAP's optimizer samples edges in proportion to their weight, and in each
+epoch sums the resulting gradients of a point and takes one Adam
+step~\cite{kingma2015adam}. Before the step, we simply add this pull to the
+$x$ part of this sum.
+The step size schedule is the library's schedule for a good starting layout.
+The UMAP baseline of our
+comparisons uses the library's defaults, which still run its classic
+pipeline.
+All our experiments use $\lambda = 0.2$ and
+500 epochs of optimization unless stated otherwise.
+
+Unless stated otherwise, we construct UMAP's fuzzy graph
+based on the features using $k = 20$ nearest neighbors.
 To initialize the layout, we set $y_i$ to the leading component of the
 spectral embedding of the graph, scaled to the range $[0, 10]$ as in UMAP's
 classic spectral initialization, and $x_i$ to the time position $c(r_i)$ of
@@ -62,23 +78,6 @@ each observation. We show the influence of other possible initializations in
 Figure~\ref{fig:start-final-maps} in the appendix
 and the initializations themselves in
 Figure~\ref{fig:start-layouts}.
-
-UMAP's optimizer samples edges in proportion to their weight, and in each
-epoch sums the resulting gradients of a point and takes one Adam
-step~\cite{kingma2015adam}. Before the step, we simply add
-$-\lambda (m + 1)\, n_i\, \partial T_i / \partial x_i$ to the $x$ part of
-this sum, pulling points toward their respective time slots. Here, $n_i$ is
-the weight of Equation~\ref{eq:loss} and $m = 5$
-is UMAP's negative sample rate. The constant factor $m + 1$ is a scale convention of our implementation; it is
-the same for every point and could equally be absorbed into $\lambda$, whereas
-$n_i$ differs between points and cannot.
-The step size schedule is the library's schedule for a good starting layout. With
-$\lambda = 0$ and the same starting layout, the algorithm reproduces the
-layout of the library's new pipeline exactly. The UMAP baseline of our
-comparisons uses the library's defaults, which still run its classic
-pipeline.
-All our experiments use $\lambda = 0.2$ and
-500 epochs of optimization unless stated otherwise.
 
 To underscore the nonlinear nature of the time axis in the finished
 embeddings, we implement adaptive grid lines that indicate local time along

@@ -1,4 +1,7 @@
 \documentclass[10pt,twocolumn]{article}
+\pdfminorversion=7
+\pdfobjcompresslevel=3
+\pdfcompresslevel=9
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -20,7 +23,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{orcidlink}
 
-\graphicspath{{../results/figures/}}
+\graphicspath{{figures/}}
 \newcommand{\metricranking}{Within each dataset and metric, \textbf{bold}
 denotes the best result and \textbf{\textit{bold italic}} the runner-up;
 ties at the displayed precision share emphasis.}
@@ -46,7 +49,7 @@ ties at the displayed precision share emphasis.}
 
 \newcommand{\blockdots}[1]{\noalign{\vskip-.4\normalbaselineskip}\multicolumn{#1}{@{}l@{}}{\color{black!70}\leaders\hbox to 2.6pt{\hss\rule[.5ex]{.8pt}{.8pt}\hss}\hfill\kern0pt}\\\noalign{\vskip-.4\normalbaselineskip}}
 
-\input{../results/tables/timing_numbers.tex}
+\input{tables/timing_numbers.tex}
 \begin{document}
 \maketitle
 

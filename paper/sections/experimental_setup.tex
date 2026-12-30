@@ -56,7 +56,7 @@ landmark games. Time is the year in which the game was played.
 
 \begin{table*}[t]
   \centering\small\setlength{\tabcolsep}{4pt}
-  \input{../results/tables/mean.tex}
+  \input{tables/mean.tex}
   \caption{Comparison of various dimensionality reduction methods without a temporal component (above the dotted line) and approaches to dimensionality reduction with a temporal component (below the dotted line). We note that our method strongly outperforms all dimensionality reduction methods without a time component on time $R^2$, while performing much closer to them on some measures of embedding quality than the other methods with time components. Time $R^2$ is the mean over the seven datasets; the other columns are means of each method's score relative to UMAP's on the same dataset. Bold marks the best value within each block.}
   \label{tab:main-comparison}
 \end{table*}
@@ -83,17 +83,17 @@ over the share of the axis that their time stamp holds; the scores are
 computed without this spreading. The same holds for 1D Aligned UMAP + time.
 
 \emph{1D Aligned UMAP + time.}
-Following the library's documentation, each dataset is cut, in time order,
-into ten overlapping windows with equal numbers of observations, each sharing
-62.5\% of its observations with the next, which Aligned
-UMAP~\cite{aligned_umap_docs,dadu2023aligned} embeds jointly in one
-dimension, linking consecutive windows through the observations they share.
-An observation that lies in several windows takes its position from the one
-in which it is most central, and the result is again plotted against the
-time rank. We use the same number of neighbors and minimum distance as above
-and the library's defaults otherwise (200 epochs and an alignment
-regularization of 0.01). For the MNIST dataset, the windows are the 12
-checkpoints and the links join observations of the same image.
+Following UMAP's documentation, we cut each dataset into ten overlapping
+windows with equal numbers of observations, each of which shares 62.5\% of
+its observations with the next. Aligned
+UMAP~\cite{aligned_umap_docs,dadu2023aligned} embeds them jointly in one
+dimension, and links consecutive windows through the observations which they
+share. To plot, each observation takes its position from the one window in
+which it is most central, and the resulting one-dimensional embedding is
+again plotted against the time rank. We use the same number of neighbors and
+minimum distance as above and the library's defaults otherwise (200 epochs
+and an alignment regularization of 0.01). For the MNIST dataset, the windows
+are the 12 checkpoints and the links join observations of the same image.
 
 \emph{IRIS.}
 The authors' implementation~\cite{iris2026} in version 1.0 with its default

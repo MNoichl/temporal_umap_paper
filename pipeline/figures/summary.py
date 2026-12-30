@@ -15,7 +15,7 @@ from ..config import METHODS, SCORED
 from ..evaluate import read_scores
 from . import style
 
-LABELS = {"Aligned UMAP (1D) + time": "1D Aligned UMAP + time"}
+LABELS = {"Aligned UMAP (1D) + time": "1D Aligned UMAP + time", "Ours": "Temporal UMAP (ours)"}
 MARKERS = ["o", "P", "X", "^", "v", "s", "D"]
 SHADES = [".15", ".15", ".15", ".5", ".5", ".5", style.PALETTE[3]]  # no time axis: dark; time axis: grey; ours: red
 PANELS = [("recall_15", "Neighbour recall"), ("distance_spearman", "Global distance ρ"),

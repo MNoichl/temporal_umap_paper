@@ -1,0 +1,261 @@
+\begin{thebibliography}{10}
+
+\bibitem{anders2018tsne}
+F.~Anders, C.~Chiappini, B.~X. Santiago, G.~Matijevi{\v c}, A.~B. Queiroz,
+  M.~Steinmetz, and G.~Guiglion.
+\newblock Dissecting stellar chemical abundance space with {t-SNE}.
+\newblock {\em Astronomy \& Astrophysics}, 619:A125, 2018.
+
+\bibitem{wikiart_dataset}
+{Artificio}.
+\newblock {WikiArt}.
+\newblock Hugging Face dataset,
+  \url{https://huggingface.co/datasets/Artificio/WikiArt}.
+\newblock Revision b9190341f1939b12ce99c0b3120590e9d24033dc of 18 January 2023.
+
+\bibitem{becht2019umap}
+Etienne Becht, Leland McInnes, John Healy, Charles-Antoine Dutertre, Immanuel
+  W.~H. Kwok, Lai~Guan Ng, Florent Ginhoux, and Evan~W. Newell.
+\newblock Dimensionality reduction for visualizing single-cell data using
+  {UMAP}.
+\newblock {\em Nature Biotechnology}, 37(1):38--44, 2019.
+
+\bibitem{beheim2025go}
+Bret Beheim.
+\newblock Opening strategies in the game of {Go} from feudalism to superhuman
+  {AI}.
+\newblock {\em Evolutionary Human Sciences}, 7:e28, 2025.
+
+\bibitem{boehm2022theoretical}
+Alexander B{\"o}hm, Stefan Reiners-Selbach, Jan Baedke, Alejandro
+  F{\'a}bregas~Tejeda, and Daniel~J. Nicholson.
+\newblock What was theoretical biology? {A} topic-modelling analysis of a
+  multilingual corpus of monographs and journals, 1914--1945.
+\newblock In Michaela Geierhos, editor, {\em {DHd2022}: Kulturen des digitalen
+  Ged{\"a}chtnisses. Konferenzabstracts}. Zenodo, 2022.
+
+\bibitem{chari2023specious}
+Tara Chari and Lior Pachter.
+\newblock The specious art of single-cell genomics.
+\newblock {\em PLOS Computational Biology}, 19(8):e1011288, 2023.
+
+\bibitem{coimbra2016explaining}
+Danilo~B. Coimbra, Rafael~M. Martins, T{\'a}cito T. A.~T. Neves, Alexandru~C.
+  Telea, and Fernando~V. Paulovich.
+\newblock Explaining three-dimensional dimensionality reduction plots.
+\newblock {\em Information Visualization}, 15(2):154--172, 2016.
+
+\bibitem{dadu2023aligned}
+Anant Dadu et~al.
+\newblock Application of {Aligned-UMAP} to longitudinal biomedical studies.
+\newblock {\em Patterns}, 4(6):100741, 2023.
+
+\bibitem{debodt2025lowdimensional}
+Cyril de~Bodt, Alex Diaz-Papkovich, et~al.
+\newblock Low-dimensional embeddings of high-dimensional data.
+\newblock arXiv:2508.15929, 2025.
+
+\bibitem{diazpapkovich2019umap}
+Alex Diaz-Papkovich, Luke Anderson-Trocm{\'e}, Chief Ben-Eghan, and Simon
+  Gravel.
+\newblock {UMAP} reveals cryptic population structure and phenotype
+  heterogeneity in large genomic cohorts.
+\newblock {\em PLoS Genetics}, 15(11):e1008432, 2019.
+
+\bibitem{gonzalezmarquez2024landscape}
+Rita Gonz{\'a}lez-M{\'a}rquez, Luca Schmidt, Benjamin~M. Schmidt, Philipp
+  Berens, and Dmitry Kobak.
+\newblock The landscape of biomedical research.
+\newblock {\em Patterns}, 5(6):100968, 2024.
+
+\bibitem{jackle2016temporal}
+Dominik J{\"a}ckle, Fabian Fischer, Tobias Schreck, and Daniel~A. Keim.
+\newblock Temporal {MDS} plots for analysis of multivariate data.
+\newblock {\em IEEE Transactions on Visualization and Computer Graphics},
+  22(1):141--150, 2016.
+
+\bibitem{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2015.
+
+\bibitem{kobak2019art}
+Dmitry Kobak and Philipp Berens.
+\newblock The art of using {t-SNE} for single-cell transcriptomics.
+\newblock {\em Nature Communications}, 10(1):5416, 2019.
+
+\bibitem{lause2024elephant}
+Jan Lause, Philipp Berens, and Dmitry Kobak.
+\newblock The art of seeing the elephant in the room: {2D} embeddings of
+  single-cell data do make sense.
+\newblock {\em PLOS Computational Biology}, 20(10):e1012403, 2024.
+
+\bibitem{luhmann2022dh}
+Jan Luhmann and Manuel Burghardt.
+\newblock Digital humanities---a discipline in its own right? {An} analysis of
+  the role and position of digital humanities in the academic landscape.
+\newblock {\em Journal of the Association for Information Science and
+  Technology}, 73(2):148--171, 2022.
+
+\bibitem{arxiv_ml_dataset}
+Leland McInnes.
+\newblock {arxiv\_ml}: arxiv titles, abstracts and embeddings.
+\newblock \url{https://huggingface.co/datasets/lmcinnes/arxiv_ml}.
+\newblock Accessed October 2026. Nomic-embed-text-v2-moe embeddings.
+
+\bibitem{umap_arxiv}
+Leland McInnes, John Healy, and James Melville.
+\newblock {UMAP}: Uniform manifold approximation and projection for dimension
+  reduction.
+\newblock {\em arXiv:1802.03426v3}, 2020.
+
+\bibitem{umap_repo}
+Leland McInnes, John Healy, Nathaniel Saul, and Lukas Gro{\ss}berger.
+\newblock {UMAP}: Uniform manifold approximation and projection.
+\newblock {\em Journal of Open Source Software}, 3(29):861, 2018.
+\newblock Software, version 0.6.0 (November 2026):
+  \url{https://github.com/lmcinnes/umap}.
+
+\bibitem{moon2019phate}
+Kevin~R. Moon, David van Dijk, Zheng Wang, Scott Gigante, Daniel~B. Burkhardt,
+  William~S. Chen, Kristina Yim, Antonia van~den Elzen, Matthew~J. Hirn,
+  Ronald~R. Coifman, Natalia~B. Ivanova, Guy Wolf, and Smita Krishnaswamy.
+\newblock Visualizing structure and transitions in high-dimensional biological
+  data.
+\newblock {\em Nature Biotechnology}, 37(12):1482--1492, 2019.
+
+\bibitem{noichl2021modeling}
+Maximilian Noichl.
+\newblock Modeling the structure of recent philosophy.
+\newblock {\em Synthese}, 198(6):5089--5100, 2021.
+
+\bibitem{noichl2023templates}
+Maximilian Noichl.
+\newblock How localized are computational templates? {A} machine learning
+  approach.
+\newblock {\em Synthese}, 201(3):107, 2023.
+
+\bibitem{iris2026}
+Brian Ondov, Chia-Hsuan Chang, Weipeng Zhou, Xingjian Zhang, Xueqing Peng,
+  Yutong Xie, Huan He, Qiaozhu Mei, and Hua Xu.
+\newblock {IRIS}: Time-structured manifold projections.
+\newblock \url{https://arxiv.org/abs/2605.30810}, 2026.
+\newblock Author implementation: \url{https://github.com/BIDS-Xu-Lab/IRIS}.
+
+\bibitem{iris_mouse_data}
+Brian Ondov et~al.
+\newblock {IRIS} mouse embryogenesis tutorial and released cell subset.
+\newblock \url{https://osf.io/yd9mf/}.
+\newblock 28,604 cells; tutorial source commit
+  10185871797175921c1c21576ca7b69bfcaaf431 at
+  \url{https://github.com/BIDS-Xu-Lab/IRIS}.
+
+\bibitem{packer2019}
+Jonathan~S. Packer et~al.
+\newblock A lineage-resolved molecular atlas of {C. elegans} embryogenesis at
+  single-cell resolution.
+\newblock {\em Science}, 365(6459):eaax1971, 2019.
+
+\bibitem{policar2024opentsne}
+Pavlin~G. Poli{\v c}ar, Martin Stra{\v z}ar, and Bla{\v z} Zupan.
+\newblock {openTSNE}: A modular {Python} library for {t-SNE} dimensionality
+  reduction and embedding.
+\newblock {\em Journal of Statistical Software}, 109(3):1--30, 2024.
+
+\bibitem{policar2025temporal}
+Pavlin~G. Poli{\v c}ar and Bla{\v z} Zupan.
+\newblock Uncovering temporal patterns in visualizations of high-dimensional
+  data.
+\newblock {\em Machine Learning}, 114(2):35, 2025.
+
+\bibitem{prasad2026evolved}
+Vidya Prasad, Hans van Gorp, Christina Humer, Ruud J.~G. van Sloun, Anna
+  Vilanova, and Nicola Pezzotti.
+\newblock {EvolvED}: Evolutionary embeddings to understand the generation
+  process of diffusion models.
+\newblock {\em Computer Graphics Forum}, 45(1):e70301, 2026.
+
+\bibitem{probst2020tmap}
+Daniel Probst and Jean-Louis Reymond.
+\newblock Visualization of very large high-dimensional data sets as minimum
+  spanning trees.
+\newblock {\em Journal of Cheminformatics}, 12(1):12, 2020.
+
+\bibitem{qiu2024mouse}
+Chengxiang Qiu, Beth~K. Martin, Ian~C. Welsh, et~al.
+\newblock A single-cell time-lapse of mouse prenatal development from gastrula
+  to birth.
+\newblock {\em Nature}, 626(8001):1084--1093, 2024.
+
+\bibitem{quinn2019inpca}
+Katherine~N. Quinn, Colin~B. Clement, Francesco De~Bernardis, Michael~D.
+  Niemack, and James~P. Sethna.
+\newblock Visualizing probabilistic models and data with intensive principal
+  component analysis.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  116(28):13762--13767, 2019.
+
+\bibitem{rauber2017hidden}
+Paulo~E. Rauber, Samuel~G. Fadel, Alexandre~X. Falc{\~a}o, and Alexandru~C.
+  Telea.
+\newblock Visualizing the hidden activity of artificial neural networks.
+\newblock {\em IEEE Transactions on Visualization and Computer Graphics},
+  23(1):101--110, 2017.
+
+\bibitem{traven2017galah}
+G.~Traven, G.~Matijevi{\v c}, T.~Zwitter, et~al.
+\newblock The {GALAH} survey: Classification and diagnostics with {t-SNE}
+  reduction of spectral information.
+\newblock {\em The Astrophysical Journal Supplement Series}, 228(2):24, 2017.
+
+\bibitem{tschannen2025siglip2}
+Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad~Ferjad Naeem, Ibrahim
+  Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye~Xia, Basil
+  Mustafa, Olivier H{\'e}naff, Jeremiah Harmsen, Andreas Steiner, and Xiaohua
+  Zhai.
+\newblock {SigLIP} 2: Multilingual vision-language encoders with improved
+  semantic understanding, localization, and dense features.
+\newblock arXiv:2502.14786, 2025.
+
+\bibitem{aligned_umap_docs}
+{umap-learn developers}.
+\newblock How to use {AlignedUMAP}.
+\newblock umap-learn documentation,
+  \url{https://umap-learn.readthedocs.io/en/latest/aligned_umap_basic_usage.html}.
+\newblock Accessed 13 December 2026.
+
+\bibitem{vandermaaten2008tsne}
+Laurens van~der Maaten and Geoffrey Hinton.
+\newblock Visualizing data using {t-SNE}.
+\newblock {\em Journal of Machine Learning Research}, 9(86):2579--2605, 2008.
+
+\bibitem{venna2001}
+Jarkko Venna and Samuel Kaski.
+\newblock Neighborhood preservation in nonlinear projection methods: An
+  experimental study.
+\newblock In Georg Dorffner, Horst Bischof, and Kurt Hornik, editors, {\em
+  Artificial Neural Networks --- ICANN 2001}, volume 2130 of {\em Lecture Notes
+  in Computer Science}, pages 485--491. Springer, 2001.
+
+\bibitem{waller_social_data}
+Isaac Waller and Ashton Anderson.
+\newblock {Reddit} social dimensions: community embeddings, scores and
+  published clusters.
+\newblock \url{https://github.com/CSSLab/social-dimensions}.
+\newblock Source commit 93a0ac41dfe454e3c71124470a8254ca30cb33a3; accessed
+  October 2026.
+
+\bibitem{waller2021social}
+Isaac Waller and Ashton Anderson.
+\newblock Quantifying social organization and political polarization in online
+  platforms.
+\newblock {\em Nature}, 600(7888):264--268, 2021.
+
+\bibitem{wevers2020visual}
+Melvin Wevers and Thomas Smits.
+\newblock The visual digital turn: Using neural networks to study historical
+  images.
+\newblock {\em Digital Scholarship in the Humanities}, 35(1):194--207, 2020.
+
+\end{thebibliography}

@@ -22,7 +22,7 @@ from ..fit import composite
 from . import style
 
 METHODS = ["UMAP", "1D UMAP + time", "Aligned UMAP (1D) + time", "IRIS", "Ours"]
-HEADINGS = ["UMAP", "UMAP (1D)\n+ time", "Aligned UMAP\n(1D) + time", "IRIS", "Ours"]
+HEADINGS = ["UMAP", "UMAP (1D)\n+ time", "Aligned UMAP\n(1D) + time", "IRIS", "Temporal UMAP\n(ours)"]
 MAIN = ["adrd", "celegans", "mnist_training", "iris_mouse"]
 COMPOSITES = ["1D UMAP + time", "Aligned UMAP (1D) + time"]  # a one-dimensional embedding against the time rank
 FIGURES = {"main": MAIN, "main_time": MAIN, "arxiv": ["arxiv"], "wikiart": ["wikiart"], "go_history": ["go_history"]}
@@ -98,7 +98,7 @@ def comparison(datasets, name, color_time=False):
         if color_time:
             norm = matplotlib.colors.Normalize(*np.quantile(time, [.01, .99]))
             colors, handles = matplotlib.colormaps["viridis"](norm(time)), []
-        fig.text(left / width, cursor / height, f"{chr(97 + row)}  {DATASETS[dataset]['title']}", fontsize=8, weight="bold", va="top")
+        fig.text(left / width, cursor / height, (f"{chr(97 + row)}  " if len(datasets) > 1 else "") + DATASETS[dataset]["title"], fontsize=8, weight="bold", va="top")
         fig.text(1 - .08 / width, cursor / height, f"n = {len(time):,}", fontsize=7, color=".35", ha="right", va="top")
         bottom = cursor - .28 - panel_height
         for col, method in enumerate(METHODS):

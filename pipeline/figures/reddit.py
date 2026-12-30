@@ -202,7 +202,7 @@ def figure():
 
     fig = plt.figure(figsize=(PAPER_WIDTH, 7.9))
     axes = {}
-    for method, title, left, width in [("umap", "UMAP", .035, .285), ("ours", "Ours", .365, .61)]:
+    for method, title, left, width in [("umap", "UMAP", .035, .285), ("ours", "Temporal UMAP (ours)", .365, .61)]:
         for coloring, bottom in [("score", .585), ("clusters", .045)]:
             ax = axes[method, coloring] = fig.add_axes([left, bottom, width, .355])
             if coloring == "score":

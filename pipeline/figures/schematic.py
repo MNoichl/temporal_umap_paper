@@ -1,26 +1,26 @@
 """The method schematic: from data with timestamps to UMAP, the added force, and the map with a time axis.
 
-Panels a, b and d are computed from 1,500 random points of the branching random walk: (a) their first two
-principal components, (b) UMAP with the edges of its neighbour graph that weigh more than 0.3, (d) our map with
-the same edges and its time grid. Panel c is a drawing of the forces on one point. The two fits take a few
-seconds and are not saved.
+Panels a, b and d are computed from the branching random walk of the package (``temporal_umap.datasets``, 80,000
+points, sixteen final branches): (a) its first two principal components, (b) UMAP, (d) our map with its time grid.
+Panel c is a drawing of the forces on one point. The two fits take about a minute and are not saved.
 
     python -m pipeline.figures.schematic
 """
 
+import pathlib
+
 import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.collections import LineCollection
 from matplotlib.patches import FancyArrowPatch, PathPatch
 from matplotlib.path import Path
 from scipy.ndimage import gaussian_filter, map_coordinates
 
-from ..config import SEED, load
+from ..config import SEED
 from ..fit import UMAP_SETTINGS
 from . import style
 
-POINTS = 1500
+FORMULA = pathlib.Path(__file__).parent / "formula/loss.png"
 PULL, ATTRACT, REPEL = "#d62728", "#1f77b4", ".45"
 # The time grid of panel d is drawn as rows of dots: plain lines near the points, thinning out away from them.
 GRID_COLOR = "#59646c"
@@ -91,34 +91,29 @@ def schematic():
     from temporal_umap import TemporalUMAP
     from temporal_umap.grid import build_grid
     style.paper_style()
-    data = load("synthetic_tree")
-    chosen = np.sort(np.random.default_rng(SEED).choice(len(data["time"]), POINTS, replace=False))
-    X, time = data["X"][chosen], data["time"][chosen]
+    from temporal_umap.datasets import branching_walk
+    X, time, _ = branching_walk(random_state=SEED)
     stock = umap.UMAP(**UMAP_SETTINGS).fit(X)
     ours = TemporalUMAP(random_state=SEED).fit_transform(X, time)
-    graph = stock.graph_.tocoo()
-    strong = (graph.row < graph.col) & (graph.data > .3)
-    pairs = np.column_stack([graph.row[strong], graph.col[strong]])
     rank = np.argsort(np.argsort(time)) / len(time)
 
     fig = plt.figure(figsize=(style.PAPER_WIDTH, 2.1))
     width, gap, bottom, height = .225, .028, .04, .78
     axes = [fig.add_axes([.01 + k * (width + gap), bottom, width, height]) for k in range(4)]
-    for k, (ax, title) in enumerate(zip(axes, ["Data with timestamps", "Stock UMAP", "Add one force", "New time component"])):
+    for k, (ax, title) in enumerate(zip(axes, ["Data with timestamps", "Stock UMAP", "Add one force", "Temporal UMAP (ours)"])):
         style.map_style(ax)
         fig.text(.01 + k * (width + gap), bottom + 1.04 * height, f"{'abcd'[k]}  {title}", fontsize=8, weight="bold", va="bottom", ha="left")
 
-    def cloud(ax, z, edges):
-        if edges:
-            ax.add_collection(LineCollection(z[pairs], zorder=1, colors=".55", linewidths=.25, alpha=.5))
-        ax.scatter(z[:, 0], z[:, 1], s=2.4, c=rank, cmap="viridis", vmin=0, vmax=1, alpha=.8, edgecolors="w", linewidths=0, zorder=2, rasterized=True)
+    def cloud(ax, z):
+        ax.scatter(z[:, 0], z[:, 1], s=.25, c=rank, cmap="viridis", vmin=0, vmax=1, alpha=.8, edgecolors="w", linewidths=0, zorder=2, rasterized=True)
         ax.margins(.06)
 
-    cloud(axes[0], PCA(2, random_state=0).fit_transform(X), False)
+    cloud(axes[0], PCA(2, random_state=0).fit_transform(X))
     style.corner_axes(axes[0], "PC 1", "PC 2")
-    cloud(axes[1], stock.embedding_, True)
+    cloud(axes[1], stock.embedding_)
     style.corner_axes(axes[1])
-    cloud(axes[3], ours, True)
+    cloud(axes[3], ours)
+    axes[3].set(xlim=axes[3].get_xlim(), ylim=axes[3].get_ylim())  # the grid needs the final limits
     draw_dotted_grid(axes[3], build_grid(ours, time)[0], ours)
     axes[3].grid(False)
     style.corner_axes(axes[3], "Time", "UMAP Y")
@@ -150,7 +145,13 @@ def schematic():
     ax.text(.03, .97, "attraction to\nneighbours", fontsize=5.8, color=ATTRACT, va="top", linespacing=.95)
     ax.text(.27, .31, "repulsion from\nrandom points", fontsize=5.8, color=REPEL, va="top", linespacing=.95)
     ax.text(.51, .52, "pull into its\ntime slot (new)", fontsize=5.8, color=PULL, va="top", ha="center", linespacing=.95, weight="bold")
-    ax.text(.56, .07, r"$L \;=\; L_{\mathrm{UMAP}} \;+\; \lambda \sum_i n_i\, T_i(x_i)$", fontsize=7, ha="center", va="center")
+    # The loss, typeset by LaTeX (formula/loss.tex, rendered to loss.png by formula/render.py) and pasted in as a picture.
+    formula = plt.imread(FORMULA)
+    box = ax.get_position()
+    wide = .85  # of the panel's width
+    tall = wide * formula.shape[0] / formula.shape[1] * (box.width * fig.get_figwidth()) / (box.height * fig.get_figheight())
+    ax.imshow(formula, extent=(.565 - wide / 2, .565 + wide / 2, .075 - tall / 2, .075 + tall / 2), aspect="auto", interpolation="lanczos", zorder=6)
+    ax.set(xlim=(0, 1), ylim=(0, 1))
     style.corner_axes(ax, "Time", "UMAP Y")
 
     # One colour bar for the time colours of panels a, b and d.

@@ -21,7 +21,7 @@ from .style import PALETTE, PAPER_WIDTH, paper_style
 OUTPUT = FIGURES / "timing"
 SERIES = [("umap_classic", "Stock UMAP, default settings (runs on one core)", ".45", "v"), ("umap", "Stock UMAP, new parallel optimizer", PALETTE[0], "o"),
           ("umap_spectral", "Stock UMAP, new parallel optimizer, spectral start", PALETTE[1], "s"),
-          ("ours", "Ours (new parallel optimizer, spectral start, time term)", PALETTE[3], "D")]
+          ("ours", "Temporal UMAP (ours: new parallel optimizer, spectral start, time term)", PALETTE[3], "D")]
 STAGES = [("graph", "neighbour graph", PALETTE[0]), ("start", "starting layout", PALETTE[1]), ("layout", "layout optimization", PALETTE[3])]
 
 
@@ -81,7 +81,7 @@ def main():
     left.set_title("a  Time against size", fontsize=8, fontweight="bold", loc="left", pad=14)
     stage_panel(right, rows)
     right.set_title("b  Where the time goes", fontsize=8, fontweight="bold", loc="left", pad=14)
-    right.text(0, 1.02, "Stock UMAP with the new parallel optimizer (upper bars) and ours (lower bars)", transform=right.transAxes, fontsize=5.5, color=".3", va="bottom")
+    right.text(0, 1.02, "Stock UMAP with the new parallel optimizer (upper bars) and Temporal UMAP (lower bars)", transform=right.transAxes, fontsize=5.5, color=".3", va="bottom")
     for extension in ("png", "pdf"):
         fig.savefig(OUTPUT / f"timing.{extension}", dpi=300)
     plt.close(fig)
