@@ -1,3 +1,10 @@
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{schematic/schematic.pdf}
+  \caption{A schematic description of the proposed workflow on a simulated dataset of branching random walks (a, first two principal components shown) inspired by~\cite{moon2019phate}. The dataset is a Gaussian random walk in 60 dimensions that runs over one shared time interval; every branch splits into two independent walks, four times over and at times that differ slightly from branch to branch, giving sixteen final branches. Each observation is the position of a randomly chosen branch at a random time, plus independent Gaussian noise on every feature; 80,000 observations are shown. Stock UMAP lays out the dataset without regard to time (b); we add a loss term that pulls data points toward their rank time slot (c), resulting in a layout in which one of the axes can be read as time (d).}
+  \label{fig:method}
+\end{figure*}
+
 \section{Related Work}
 
 A first, naive way of solving this problem is to embed the data into a single dimension with a technique such as UMAP and to plot that dimension against the time axis.

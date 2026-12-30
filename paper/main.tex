@@ -5,7 +5,8 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\renewcommand{\rmdefault}{ptm}
+\usepackage{mathpazo}
+\linespread{1.1}
 \renewcommand{\sfdefault}{lmss}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage[a4paper,left=0.7in,right=0.7in,top=0.9in,bottom=1in,columnsep=0.3in]{geometry}
@@ -41,7 +42,7 @@ ties at the displayed precision share emphasis.}
 \setlength{\@dblfpsep}{18pt}
 \makeatother
 
-\title{\Large\bfseries Visualizing the Evolution of High-Dimensional Data with Temporal UMAP\vspace{-2pt}}
+\title{Visualizing the Evolution of High-Dimensional Data with Temporal UMAP}
 \author{\large Maximilian Noichl\,\orcidlink{0000-0003-4518-0837}\\[3pt]
   \normalsize Department of Philosophy and Religious Studies, Utrecht University\\[2pt]
   \normalsize\href{mailto:m.a.noichl@uu.nl}{\texttt{m.a.noichl@uu.nl}}}
@@ -50,12 +51,37 @@ ties at the displayed precision share emphasis.}
 \newcommand{\blockdots}[1]{\noalign{\vskip-.4\normalbaselineskip}\multicolumn{#1}{@{}l@{}}{\color{black!70}\leaders\hbox to 2.6pt{\hss\rule[.5ex]{.8pt}{.8pt}\hss}\hfill\kern0pt}\\\noalign{\vskip-.4\normalbaselineskip}}
 
 \input{tables/timing_numbers.tex}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\emph{Noichl}}\rhead{Temporal UMAP}\cfoot{\thepage}
+\setlength{\headheight}{13pt}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null
+  \noindent\rule{\textwidth}{0.8pt}
+  \begin{center}{\huge\scshape \@title\par}\end{center}
+  \noindent\rule{\textwidth}{0.8pt}\vskip 1em
+  \begin{center}{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\end{center}
+  \vskip 1.2em}
+\renewenvironment{abstract}{\begin{center}\textbf{Abstract}\end{center}\begin{list}{}{\leftmargin=1in\rightmargin=1in}\item\relax\small}{\end{list}}
+\makeatother
+
 \begin{document}
+\makeatletter
+\twocolumn[
+\begin{@twocolumnfalse}
 \maketitle
 
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
+
+\vspace{2em}
+\end{@twocolumnfalse}
+]
+\makeatother
+\thispagestyle{plain}
+\footnotetext[1]{The proposed implementation of Temporal UMAP is available at \url{https://github.com/MNoichl/temporal_umap}, and the full code to reproduce the analysis reported in this paper is available at \url{https://github.com/MNoichl/temporal_umap_paper}.}
 
 \input{sections/introduction}
 \input{sections/related_work}
